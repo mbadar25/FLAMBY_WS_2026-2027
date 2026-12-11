@@ -1,42 +1,11 @@
-import os
-import sys
-
 from setuptools import find_packages, setup
-from setuptools.command.develop import develop
-from setuptools.command.egg_info import egg_info
-from setuptools.command.install import install
 
-# Histolab has a dependency that requires options
-histolab_dep_commands = [
-    sys.executable,  # the python interpreter (needed to install in the right pipenv)
-    "-m",
-    "pip",
-    "install",
-    "large-image-source-openslide",
-    "--find-links",
-    "https://girder.github.io/large_image_wheels",
-]
-
-
-class CustomInstallCommand(install):
-    def run(self):
-        install.run(self)
-        os.system(" ".join(histolab_dep_commands))
-
-
-class CustomDevelopCommand(develop):
-    def run(self):
-        develop.run(self)
-        os.system(" ".join(histolab_dep_commands))
-
-
-class CustomEggInfoCommand(egg_info):
-    def run(self):
-        egg_info.run(self)
-        os.system(" ".join(histolab_dep_commands))
-
-
-# datasets has a dependency that requires options
+# Fed-Camelyon16 (histolab) also needs large-image-source-openslide, which is
+# not on PyPI. Upstream installed it from setup.py on every install/egg_info
+# run; that bypassed --no-deps and lockfiles. Install it by hand if you need
+# Fed-Camelyon16:
+#   pip install large-image-source-openslide \
+#       --find-links https://girder.github.io/large_image_wheels
 camelyon16 = [
     "google-api-python-client",
     "google-auth-httplib2",
@@ -131,9 +100,4 @@ setup(
     author_email="unknown",
     packages=find_packages(),
     include_package_data=True,
-    cmdclass={
-        "install": CustomInstallCommand,
-        "develop": CustomDevelopCommand,
-        "egg_info": CustomEggInfoCommand,
-    },
 )

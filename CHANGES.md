@@ -27,6 +27,19 @@ made since.
 
 ## Log
 
+### 2026-12-12: Stop setup.py from running a hidden pip install
+- Problem: `setup.py` overrode `install`, `develop` and `egg_info` to run
+  `pip install large-image-source-openslide --find-links https://girder.github.io/large_image_wheels`
+  every time. In a clean `python:3.10-slim` container, `pip install --no-deps -e .` installed
+  `large-image 1.37.0`, `large-image-source-openslide 1.37.0`, `openslide-python` and
+  `openslide-bin`: unpinned, from outside PyPI, and needed only by Fed-Camelyon16. This made a
+  lockfile impossible to enforce.
+- Fix: removed the three custom command classes from `setup.py`; added a comment there with the
+  manual command for Fed-Camelyon16 users. Verified that `pip install --no-deps -e .` now installs
+  only `flamby`.
+- Affects: install of every dataset. Fed-Camelyon16 users must install
+  `large-image-source-openslide` by hand.
+
 ### 2026-12-12: Import and attribution
 - Problem: none. Initial import of upstream FLamby with full history.
 - Fix: added second copyright line to `LICENSE`; added derivation and non-affiliation notice to

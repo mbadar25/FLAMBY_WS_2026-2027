@@ -27,6 +27,17 @@ made since.
 
 ## Log
 
+### 2026-12-12: Fed-IXI: replace AddChannel removed in MONAI 1.3
+- Problem: `from flamby.datasets.fed_ixi import ...` failed with
+  `ImportError: cannot import name 'AddChannel' from 'monai.transforms'`. The `ixi` extra does
+  not pin MONAI; `AddChannel` was deprecated in MONAI 0.8 and removed in 1.3, and the
+  pinned environment resolves to MONAI 1.3.1.
+- Fix: `flamby/datasets/fed_ixi/dataset.py` now uses
+  `EnsureChannelFirst(channel_dim="no_channel")`. Under MONAI 1.2.0 (where both exist) the old and
+  new image and label pipelines give bit-identical tensors (checked on random 83x44x55 volumes),
+  so results are unchanged. Also works on newer MONAI.
+- Affects: Fed-IXI.
+
 ### 2026-12-12: Stop setup.py from running a hidden pip install
 - Problem: `setup.py` overrode `install`, `develop` and `egg_info` to run
   `pip install large-image-source-openslide --find-links https://girder.github.io/large_image_wheels`

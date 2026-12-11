@@ -1,4 +1,22 @@
 # FLamby
+
+> [!IMPORTANT]
+> **This is a derived copy of FLamby maintained for teaching at the University of Hildesheim.**
+>
+> - It is derived from [owkin/FLamby](https://github.com/owkin/FLamby), starting at commit
+>   [`edacf54`](https://github.com/owkin/FLamby/commit/edacf54d5211520583b0133d55ac39b6fda8324b)
+>   (2024-06-19, tagged `upstream-base` in this repository), and is distributed under the original
+>   MIT License (see [LICENSE](LICENSE)).
+> - It is **not affiliated with or endorsed by Owkin** or the original FLamby authors.
+> - Changes made here (installation, dependency and compatibility fixes) are listed in
+>   [CHANGES.md](CHANGES.md). Report problems with this copy to the course teaching assistants,
+>   not to the upstream FLamby issue tracker.
+> - Students: use this repository with the pinned environment provided for the course, not the
+>   upstream `flamby` package. Reports that use it must cite the NeurIPS 2022 paper
+>   (see [Citing FLamby](#citing-flamby) below).
+>
+> Everything below this box is the original upstream README.
+
 ## Updates
 - (January 2024) :warning: Please checkout [FLamby's 0.1.0 recent release](https://github.com/owkin/FLamby/releases/tag/0.1.0), which introduces changes to the Fed-Camelyon16 benchmark as well as fixes some reproducibility issue across datasets :warning:
 

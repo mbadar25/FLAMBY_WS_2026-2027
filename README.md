@@ -24,6 +24,9 @@ It contains Python 3.10, PyTorch 2.3.1 (CUDA 12.1 build) and the dependencies fo
 Fed-TCGA-BRCA, Fed-ISIC2019 and Fed-IXI**, all pinned in
 [requirements/course.lock](requirements/course.lock) with hashes.
 
+Before downloading any data, read [DATA_ACCESS.md](DATA_ACCESS.md): licences, what you may do with
+each dataset, and the download commands.
+
 ```bash
 docker build -t flamby-course .
 

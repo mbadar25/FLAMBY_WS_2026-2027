@@ -27,6 +27,15 @@ made since.
 
 ## Log
 
+### 2026-12-12: Add student data-access guide
+- Problem: students had no single place telling them which licences they accept, what they may do
+  with each dataset, and how to download it in the course image.
+- Fix: added `DATA_ACCESS.md` (licences and rules for Fed-Heart-Disease, Fed-TCGA-BRCA, Fed-IXI and
+  Fed-ISIC2019, download commands, sizes, what to do when a link breaks, and short generic
+  steps for the Kaggle CLI and IEEE DataPort, which none of the four datasets use). Linked from the
+  README "Course environment" section.
+- Affects: documentation only.
+
 ### 2026-12-12: Docker image: add wget and unzip
 - Problem: `download_isic.py` runs `wget`, `unzip` and `rm` through `os.system`. The slim base image
   has neither `wget` nor `unzip`, so the Fed-ISIC2019 download could not run inside the course image.

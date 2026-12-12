@@ -27,6 +27,11 @@ WORKDIR /opt/flamby
 COPY requirements/course.lock requirements/course.lock
 RUN pip install --require-hashes --no-deps -r requirements/course.lock
 
+# The Fed-ISIC2019 download script shells out to wget and unzip.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends wget unzip ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
 # FLamby itself, editable: the download scripts write their
 # dataset_location.yaml files inside the package directory, so it must stay
 # writable by the flamby user.

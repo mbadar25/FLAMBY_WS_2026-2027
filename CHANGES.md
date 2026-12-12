@@ -27,6 +27,13 @@ made since.
 
 ## Log
 
+### 2026-12-12: Docker image: add wget and unzip
+- Problem: `download_isic.py` runs `wget`, `unzip` and `rm` through `os.system`. The slim base image
+  has neither `wget` nor `unzip`, so the Fed-ISIC2019 download could not run inside the course image.
+- Fix: `Dockerfile` installs `wget`, `unzip` and `ca-certificates` with apt, after the Python
+  dependency layer (so that layer stays cached). Python packages and the lockfile are unchanged.
+- Affects: course Docker image (rebuild needed); Fed-ISIC2019 download.
+
 ### 2026-12-12: Fed-ISIC2019: download links moved
 - Problem: `download_isic.py` fetched from `https://isic-challenge-data.s3.amazonaws.com/2019/`.
   That location now answers with a small HTML page ("This file has moved", about 400 bytes) instead

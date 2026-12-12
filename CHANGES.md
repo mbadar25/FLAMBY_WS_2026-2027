@@ -27,6 +27,17 @@ made since.
 
 ## Log
 
+### 2026-12-12: Strategy tests: move weights to CPU before .numpy()
+- Problem: on a machine with a GPU, 11 tests failed with
+  `TypeError: can't convert cuda:0 device type tensor to numpy` (`test_fed_adam` x3,
+  `test_fed_prox_algorithm` x4, `test_scaffold_algorithm` x4). The strategies train on the GPU when
+  one is available, and the tests call `p.detach().numpy()` on the resulting weights. Upstream CI
+  has no GPU, so this never showed there. Found by running the suite in the course image with
+  `--gpus all` (torch 2.3.1+cu121, GTX 1660 Ti).
+- Fix: `p.detach().numpy()` became `p.detach().cpu().numpy()` in `tests/strategies/test_fed_adam.py`,
+  `test_fed_prox.py` and `test_scaffold.py` (8 lines). No effect on CPU-only runs.
+- Affects: test suite only, on GPU machines. Library code is unchanged.
+
 ### 2026-12-12: Fed-IXI: replace AddChannel removed in MONAI 1.3
 - Problem: `from flamby.datasets.fed_ixi import ...` failed with
   `ImportError: cannot import name 'AddChannel' from 'monai.transforms'`. The `ixi` extra does

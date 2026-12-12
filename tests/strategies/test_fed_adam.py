@@ -76,7 +76,7 @@ def test_fed_adam(seed, betas, epsilon):
         beta2=betas[1],
     )
     m1 = s.run()[0]
-    weights_model_from_strat = [p.detach().numpy() for p in m1.parameters()]
+    weights_model_from_strat = [p.detach().cpu().numpy() for p in m1.parameters()]
 
     # Reference
     torch.manual_seed(seed)
@@ -100,7 +100,7 @@ def test_fed_adam(seed, betas, epsilon):
         ls.backward()
         adam_optim.step()
 
-    weights_model_from_adam = [p.detach().numpy() for p in m2.parameters()]
+    weights_model_from_adam = [p.detach().cpu().numpy() for p in m2.parameters()]
 
     assert all(
         [

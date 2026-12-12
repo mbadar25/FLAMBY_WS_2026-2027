@@ -138,7 +138,7 @@ def test_fed_prox_algorithm(seed, lr, mu):
         mu=mu,
     )
     m1 = s.run()[0]
-    weights_model_after_fedprox = [p.detach().numpy() for p in m1.parameters()]
+    weights_model_after_fedprox = [p.detach().cpu().numpy() for p in m1.parameters()]
 
     # Reference
     torch.manual_seed(seed)
@@ -167,7 +167,7 @@ def test_fed_prox_algorithm(seed, lr, mu):
                 var.data -= lr * mu * (var.data - vstar)
         opt.step()
 
-    weights_model_ref = [p.detach().numpy() for p in m2.parameters()]
+    weights_model_ref = [p.detach().cpu().numpy() for p in m2.parameters()]
 
     assert all(
         [

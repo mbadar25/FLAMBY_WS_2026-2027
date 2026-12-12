@@ -132,7 +132,7 @@ def test_scaffold_algorithm(seed, lr):
         log=False,
     )
     m1 = s.run()[0]
-    weights_after_scaffold = [p.detach().numpy() for p in m1.parameters()]
+    weights_after_scaffold = [p.detach().cpu().numpy() for p in m1.parameters()]
 
     # Run FedAvg for 1 round.
     torch.manual_seed(seed)
@@ -155,7 +155,7 @@ def test_scaffold_algorithm(seed, lr):
         log=False,
     )
     m2 = f.run()[0]
-    weights_after_fedavg = [p.detach().numpy() for p in m2.parameters()]
+    weights_after_fedavg = [p.detach().cpu().numpy() for p in m2.parameters()]
 
     # Run SCAFFOLD with modified previous state for 1 step
     torch.manual_seed(seed)
@@ -184,10 +184,10 @@ def test_scaffold_algorithm(seed, lr):
     ]
     # Compute induced correction.
     # prev_correction + (server_state - previous_state)/lr = server_state/lr.
-    induced_correction = [p.detach().numpy() / lr for p in m3.parameters()]
+    induced_correction = [p.detach().cpu().numpy() / lr for p in m3.parameters()]
 
     m3 = modified_s.run()[0]
-    weights_after_modifed_scaffold = [p.detach().numpy() for p in m3.parameters()]
+    weights_after_modifed_scaffold = [p.detach().cpu().numpy() for p in m3.parameters()]
 
     # When running only for 1 round, FedAvg and Scaffold should have same weights.
     assert all(

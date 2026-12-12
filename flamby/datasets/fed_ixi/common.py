@@ -13,12 +13,11 @@ Optimizer = torch.optim.AdamW
 
 FedClass = FedIXITiny
 
-# Be careful it changes frequently if the download doesn't work update this link
-DATASET_URL = (
-    "https://prod-dcd-datasets-cache-zipfiles.s3.eu-west-1"
-    ".amazonaws.com/7kd5wj7v7p-3.zip"
-)
-FOLDER = DATASET_URL.split("/")[-1].split(".")[0]
+# Mendeley Data "IXI Sample Dataset" (doi 10.17632/7kd5wj7v7p.3), version 3. This endpoint
+# redirects to a short-lived signed link. Do not hard-code the S3 cache URL it points to:
+# it stopped working (HTTP 403).
+DATASET_URL = "https://data.mendeley.com/public-api/zip/7kd5wj7v7p/download/3"
+FOLDER = "7kd5wj7v7p-3"  # name of the archive and of its top-level folder
 
 
 def get_nb_max_rounds(num_updates, batch_size=BATCH_SIZE):

@@ -41,9 +41,9 @@ def dl_ixi_tiny(output_folder, debug=False):
         print("You have already downloaded the IXI dataset, aborting.")
         sys.exit()
     # Deferring import to avoid circular imports
-    from flamby.datasets.fed_ixi.common import DATASET_URL
+    from flamby.datasets.fed_ixi.common import DATASET_URL, FOLDER
 
-    img_zip_archive_name = DATASET_URL.split("/")[-1]
+    img_zip_archive_name = f"{FOLDER}.zip"
     img_archive_path = Path(output_folder).joinpath(img_zip_archive_name)
 
     with requests.get(DATASET_URL, stream=True) as response:

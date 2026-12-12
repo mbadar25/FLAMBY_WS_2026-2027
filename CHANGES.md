@@ -27,6 +27,18 @@ made since.
 
 ## Log
 
+### 2026-12-12: Fed-IXI: download link returned HTTP 403
+- Problem: `flamby.datasets.fed_ixi.dataset_creation_scripts.download` failed with
+  `403 Client Error: Forbidden` for `https://prod-dcd-datasets-cache-zipfiles.s3.eu-west-1.amazonaws.com/7kd5wj7v7p-3.zip`.
+  That is an internal Mendeley Data cache link; the comment above it already warned that it changes.
+- Fix: `DATASET_URL` in `flamby/datasets/fed_ixi/common.py` is now the public Mendeley endpoint
+  `https://data.mendeley.com/public-api/zip/7kd5wj7v7p/download/3` (same dataset, doi
+  10.17632/7kd5wj7v7p.3, same 465 MB zip, redirects to a fresh signed link). `FOLDER` is now the
+  fixed string `7kd5wj7v7p-3` because it used to be derived from the URL; `download.py` saves the
+  archive as `<FOLDER>.zip`. Checked in the course image: download and extraction work, and
+  `FedIXITiny(center=0, train=True)` loads (249 samples, image 1x48x60x48).
+- Affects: Fed-IXI download.
+
 ### 2026-12-12: Add pinned course environment (lockfile and Docker image)
 - Problem: upstream gives no reproducible environment. `setup.py` leaves most versions open, so a
   fresh install today resolves to different packages than the ones upstream tested, and

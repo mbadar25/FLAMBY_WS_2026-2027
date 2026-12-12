@@ -7,19 +7,12 @@ import pandas as pd
 
 from flamby.utils import accept_license, create_config, write_value_in_config
 
-url_1 = (
-    "https://isic-challenge-data.s3.amazonaws.com/2019/" "ISIC_2019_Training_Input.zip"
-)
-
-url_2 = (
-    "https://isic-challenge-data.s3.amazonaws.com/2019/"
-    "ISIC_2019_Training_Metadata.csv"
-)
-
-url_3 = (
-    "https://isic-challenge-data.s3.amazonaws.com/2019/"
-    "ISIC_2019_Training_GroundTruth.csv"
-)
+# The challenge files moved from isic-challenge-data.s3.amazonaws.com (which now only
+# serves an HTML "Moved" page, so the zip check below failed) to isic-archive.s3.amazonaws.com.
+BASE_URL = "https://isic-archive.s3.amazonaws.com/challenges/2019/"
+url_1 = BASE_URL + "ISIC_2019_Training_Input.zip"
+url_2 = BASE_URL + "ISIC_2019_Training_Metadata.csv"
+url_3 = BASE_URL + "ISIC_2019_Training_GroundTruth.csv"
 
 parser = argparse.ArgumentParser()
 parser.add_argument(

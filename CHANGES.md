@@ -27,6 +27,17 @@ made since.
 
 ## Log
 
+### 2026-12-12: Fed-ISIC2019: download links moved
+- Problem: `download_isic.py` fetched from `https://isic-challenge-data.s3.amazonaws.com/2019/`.
+  That location now answers with a small HTML page ("This file has moved", about 400 bytes) instead
+  of the files, so `wget` saved HTML as `ISIC_2019_Training_Input.zip` and the script stopped with
+  "Zip file corrupted".
+- Fix: the three URLs now use `https://isic-archive.s3.amazonaws.com/challenges/2019/`. Checked in
+  the course image: the zip (9.77 GB), metadata and ground-truth links return the real files, and
+  the download starts (first bytes are a zip header). The full 9.8 GB download and the processing
+  steps after it were not run.
+- Affects: Fed-ISIC2019 download.
+
 ### 2026-12-12: Fed-IXI: download link returned HTTP 403
 - Problem: `flamby.datasets.fed_ixi.dataset_creation_scripts.download` failed with
   `403 Client Error: Forbidden` for `https://prod-dcd-datasets-cache-zipfiles.s3.eu-west-1.amazonaws.com/7kd5wj7v7p-3.zip`.

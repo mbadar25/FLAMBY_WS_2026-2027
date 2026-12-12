@@ -27,6 +27,16 @@ made since.
 
 ## Log
 
+### 2026-12-12: test_fed_adam: tolerance for GPU rounding noise
+- Problem: `test_fed_adam[43-betas1-1e-08]` failed on a GPU (`assert all(...)` False) but passed on
+  CPU. The test compares `FedAdam`, which trains on the GPU, with a CPU reference `torch.optim.Adam`
+  using `np.allclose` with the default `atol=1e-8`. Measured maximum weight difference on the GTX
+  1660 Ti: 1.1e-7 (float64) for the `eps=1e-8` case, 2e-10 and 6e-13 for the other two. GPU
+  summation order differs from the CPU and Adam with a tiny `eps` amplifies it. Not a bug in FedAdam.
+- Fix: `np.allclose(w1, w2, atol=1e-6)` in `tests/strategies/test_fed_adam.py`, with a comment.
+  All three parametrizations pass on both GPU and CPU.
+- Affects: test suite only, on GPU machines.
+
 ### 2026-12-12: Strategy tests: move weights to CPU before .numpy()
 - Problem: on a machine with a GPU, 11 tests failed with
   `TypeError: can't convert cuda:0 device type tensor to numpy` (`test_fed_adam` x3,

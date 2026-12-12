@@ -104,7 +104,10 @@ def test_fed_adam(seed, betas, epsilon):
 
     assert all(
         [
-            np.allclose(w1, w2)
+            # atol=1e-6 (default 1e-8): on a GPU the sums run in a different
+            # order than on the CPU reference; with a tiny eps Adam amplifies
+            # that to ~1e-7 in float64, far below the size of the updates.
+            np.allclose(w1, w2, atol=1e-6)
             for w1, w2 in zip(weights_model_from_strat, weights_model_from_adam)
         ]
     )

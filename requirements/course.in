@@ -1,0 +1,20 @@
+# Input for requirements/course.lock. Do not install this file directly.
+# Regenerate the lock with: sh requirements/compile.sh
+#
+# FLamby core + extras for the course datasets
+# (Fed-Heart-Disease, Fed-TCGA-BRCA, Fed-ISIC2019, Fed-IXI) + tests.
+-e .[heart,tcga,isic2019,ixi,tests]
+
+# PyTorch 2.3.1 from PyPI: the Linux wheels are CUDA 12.1 builds. They use an
+# NVIDIA GPU when one is visible (docker run --gpus all) and fall back to CPU
+# otherwise, so one image serves everyone.
+#
+# Direct URLs to the PyPI wheels: uv 0.5 leaves the hash of the Linux wheel
+# out of the lock when torch is given as a plain version, which makes
+# pip --require-hashes reject it. A URL requirement gets its hash recorded.
+torch @ https://files.pythonhosted.org/packages/cb/e2/1bd899d3eb60c6495cf5d0d2885edacac08bde7a1407eadeb2ab36eca3c7/torch-2.3.1-cp310-cp310-manylinux1_x86_64.whl
+torchvision @ https://files.pythonhosted.org/packages/08/04/17425bf3c0620465ee182cea5c674db4debab87ed0627145d38039cb2a9e/torchvision-0.18.1-cp310-cp310-manylinux1_x86_64.whl
+
+# numpy 2.0.0 (2024-06-16) falls inside the freeze window, but torch 2.3.1
+# wheels are built against numpy 1.x.
+numpy<2

@@ -27,6 +27,23 @@ made since.
 
 ## Log
 
+### 2026-12-12: Add pinned course environment (lockfile and Docker image)
+- Problem: upstream gives no reproducible environment. `setup.py` leaves most versions open, so a
+  fresh install today resolves to different packages than the ones upstream tested, and
+  `pip install -e .[all_extra]` mixes in datasets the course does not use.
+- Fix: added `requirements/course.in` (FLamby with the `heart`, `tcga`, `isic2019`, `ixi` and
+  `tests` extras, torch 2.3.1 and torchvision 0.18.1 from PyPI, `numpy<2`) and
+  `requirements/course.lock` (97 packages, exact versions and hashes), compiled by
+  `requirements/compile.sh` with uv 0.7.13 for Linux x86_64 / Python 3.10, with PyPI frozen at
+  upstream's last commit date (2024-06-20). Added `Dockerfile` (python:3.10-slim pinned by digest,
+  installs only from the lock with `--require-hashes`, runs `pip check`, non-root user) and
+  `.dockerignore`. README gained a "Course environment" section.
+- Details: torch 2.3.1 is the CUDA 12.1 build, so the same image uses an NVIDIA GPU when one is
+  visible (`docker run --gpus all`) and falls back to CPU otherwise. Image size about 9.6 GB.
+  Python 3.10, PyTorch 2.3.1, MONAI 1.3.1, numpy 1.26.3, opacus 1.4.1.
+- Affects: how students install. Fed-Camelyon16, Fed-KITS19 and Fed-LIDC-IDRI are not in the
+  pinned environment.
+
 ### 2026-12-12: test_fed_adam: tolerance for GPU rounding noise
 - Problem: `test_fed_adam[43-betas1-1e-08]` failed on a GPU (`assert all(...)` False) but passed on
   CPU. The test compares `FedAdam`, which trains on the GPU, with a CPU reference `torch.optim.Adam`

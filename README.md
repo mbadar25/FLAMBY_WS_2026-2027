@@ -15,7 +15,45 @@
 >   upstream `flamby` package. Reports that use it must cite the NeurIPS 2022 paper
 >   (see [Citing FLamby](#citing-flamby) below).
 >
-> Everything below this box is the original upstream README.
+> Everything below the "Course environment" section is the original upstream README.
+
+## Course environment
+
+Use the Docker image, not `pip install flamby` and not the upstream install instructions below.
+It contains Python 3.10, PyTorch 2.3.1 (CUDA 12.1 build) and the dependencies for **Fed-Heart-Disease,
+Fed-TCGA-BRCA, Fed-ISIC2019 and Fed-IXI**, all pinned in
+[requirements/course.lock](requirements/course.lock) with hashes.
+
+```bash
+docker build -t flamby-course .
+
+# Interactive shell; downloaded datasets persist in the "flamby-data" volume.
+docker run --rm -it -v flamby-data:/data flamby-course
+
+# Inside the container, e.g.:
+cd flamby/datasets/fed_heart_disease/dataset_creation_scripts
+python download.py --output-folder /data/heart_disease
+```
+
+**GPU:** one image serves both cases. FLamby uses the GPU when PyTorch can see one and the CPU
+otherwise. To give the container your NVIDIA GPU add `--gpus all` (needs an NVIDIA driver and, on
+Linux, the NVIDIA Container Toolkit; on Windows use Docker Desktop with WSL2). Check with
+`python -c "import torch; print(torch.cuda.is_available())"`. Docker on macOS cannot use a GPU and
+runs on CPU.
+
+To work on your own code, mount your checkout over the installed copy:
+`docker run --rm -it -v flamby-data:/data -v "$PWD":/opt/flamby flamby-course`.
+
+Without Docker (Linux x86_64, Python 3.10 only):
+
+```bash
+python3.10 -m venv .venv && . .venv/bin/activate
+pip install --require-hashes --no-deps -r requirements/course.lock
+pip install --no-deps -e .
+```
+
+The other datasets (Fed-Camelyon16, Fed-KITS19, Fed-LIDC-IDRI) are not part of the pinned
+environment. Maintainers: see [CHANGES.md](CHANGES.md) for how dependencies are changed.
 
 ## Updates
 - (January 2024) :warning: Please checkout [FLamby's 0.1.0 recent release](https://github.com/owkin/FLamby/releases/tag/0.1.0), which introduces changes to the Fed-Camelyon16 benchmark as well as fixes some reproducibility issue across datasets :warning:

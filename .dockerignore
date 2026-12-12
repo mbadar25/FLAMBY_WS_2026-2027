@@ -1,0 +1,10 @@
+.git
+**/__pycache__
+**/*.pyc
+*.egg-info
+build
+dist
+docs/_build
+.pytest_cache
+.venv
+**/dataset_location*.yaml

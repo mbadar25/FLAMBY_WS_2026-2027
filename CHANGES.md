@@ -27,6 +27,13 @@ made since.
 
 ## Log
 
+### 2026-12-27: Add the "Intro FLamby" notebook
+- Problem: students had no guided first example for the introduction session.
+- Fix: added `notebooks/intro_flamby.ipynb` (pooled, local and FedAvg training on
+  Fed-Heart-Disease, with exercises; outputs saved, run on CPU, not run in the course image).
+  Linked from the README "Course environment" section.
+- Affects: documentation only. Jupyter is not in the lockfile or the Docker image.
+
 ### 2026-12-12: Add student data-access guide
 - Problem: students had no single place telling them which licences they accept, what they may do
   with each dataset, and how to download it in the course image.

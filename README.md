@@ -19,6 +19,10 @@
 
 ## Course environment
 
+**New to FLamby?** Start with [notebooks/intro_flamby.ipynb](notebooks/intro_flamby.ipynb): pooled,
+local and FedAvg training on Fed-Heart-Disease, step by step. Its results are saved in the file, so
+you can read it on GitHub. Jupyter is not yet part of the course environment.
+
 Use the Docker image, not `pip install flamby` and not the upstream install instructions below.
 It contains Python 3.10, PyTorch 2.3.1 (CUDA 12.1 build) and the dependencies for **Fed-Heart-Disease,
 Fed-TCGA-BRCA, Fed-ISIC2019 and Fed-IXI**, all pinned in

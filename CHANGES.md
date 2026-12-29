@@ -27,6 +27,15 @@ made since.
 
 ## Log
 
+### 2026-12-29: Intro notebook: 30 rounds, FedProx and a summary bar chart
+- Problem: the notebook compared only FedAvg with pooled and local training, and had no summary
+  chart like Figure 2 of the FLamby paper.
+- Fix: doubled the number of rounds (15 to 30), added FedProx (FLamby's class, `mu = 0.01`), added
+  a bar chart of the average accuracy per training method, and updated the text and exercise 3.
+  Outputs re-run in the course image (CPU), with Jupyter installed temporarily.
+- Affects: the notebook only. FedAvg now trains about twice as much as the pooled model, and its
+  results are no longer directly comparable with the published 15-round numbers.
+
 ### 2026-12-29: Intro notebook: correct the note on standardization
 - Problem: section 3 of `notebooks/intro_flamby.ipynb` said FLamby always standardizes per hospital.
   With `pooled=True` it uses the training statistics of all hospitals together.

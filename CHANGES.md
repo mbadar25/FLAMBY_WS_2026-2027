@@ -27,6 +27,12 @@ made since.
 
 ## Log
 
+### 2026-12-29: Intro notebook: correct the note on standardization
+- Problem: section 3 of `notebooks/intro_flamby.ipynb` said FLamby always standardizes per hospital.
+  With `pooled=True` it uses the training statistics of all hospitals together.
+- Fix: corrected the sentence. No code or results changed.
+- Affects: documentation only.
+
 ### 2026-12-27: Add the "Intro FLamby" notebook
 - Problem: students had no guided first example for the introduction session.
 - Fix: added `notebooks/intro_flamby.ipynb` (pooled, local and FedAvg training on
